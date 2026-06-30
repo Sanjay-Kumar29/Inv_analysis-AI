@@ -1,0 +1,13 @@
+{
+  "name": "ai-investment-agent",
+  "version": "1.0.0",
+  "description": "Multi-agent investment research system",
+  "scripts": {
+    "dev:backend": ".venv\\Scripts\\uvicorn backend.main:app --reload --host 127.0.0.1 --port 8000",
+    "dev:frontend": ".venv\\Scripts\\streamlit run frontend/app.py",
+    "dev": "concurrently \"npm run dev:backend\" \"npm run dev:frontend\""
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
