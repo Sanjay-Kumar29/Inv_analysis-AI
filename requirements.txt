@@ -4,11 +4,8 @@ langchain-google-genai
 fastapi
 uvicorn[standard]
 pymongo
-streamlit
 yfinance
 newsapi-python
 python-dotenv
 pydantic>=2.0
-matplotlib
-plotly
 requests

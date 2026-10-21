@@ -18,16 +18,10 @@
       "console": "integratedTerminal"
     },
     {
-      "name": "Streamlit Frontend (Port 8501)",
-      "type": "debugpy",
+      "name": "React Frontend (Port 5173)",
+      "type": "node-terminal",
       "request": "launch",
-      "module": "streamlit",
-      "args": [
-        "run",
-        "frontend/app.py"
-      ],
-      "python": "${workspaceFolder}/.venv/Scripts/python.exe",
-      "console": "integratedTerminal"
+      "command": "npm run dev --prefix frontend"
     }
   ],
   "compounds": [
@@ -35,7 +29,7 @@
       "name": "Run Full App (Backend + Frontend)",
       "configurations": [
         "FastAPI Backend (Port 8000)",
-        "Streamlit Frontend (Port 8501)"
+        "React Frontend (Port 5173)"
       ]
     }
   ]

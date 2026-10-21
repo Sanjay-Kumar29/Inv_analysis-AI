@@ -1,15 +1,15 @@
 # AI Investment Research Agent
 
-A multi-agent AI system that automatically researches companies/stocks, conducts sentiment analysis on recent news headlines, cross-references and factchecks findings, and generates a structured investment research report. Accessible via a clean, premium Streamlit dashboard.
+A multi-agent AI system that automatically researches companies/stocks, conducts sentiment analysis on recent news headlines, cross-references and factchecks findings, and generates a structured investment research report. Accessible via a modern, responsive React + Vite dashboard.
 
 ---
 
 ## 🛠️ Tech Stack
 - **Core Orchestration**: LangGraph (Sequential agent state management)
-- **LLM**: Google Gemini (`gemini-1.5-flash` / `gemini-1.5-pro`)
+- **LLM**: Google Gemini (`gemini-2.5-flash`)
 - **Backend API**: FastAPI (JSON streaming, CORS)
 - **Database**: MongoDB Atlas (Cloud document database)
-- **Frontend Dashboard**: Streamlit (Multi-page app navigation, Plotly Express interactive graphs)
+- **Frontend Dashboard**: React + Vite (Lucide icons, Recharts interactive graphs, React-Markdown)
 - **Data Integrations**: `yfinance` (Stock stats) & `NewsAPI` (Recent news articles)
 
 ---
@@ -18,6 +18,7 @@ A multi-agent AI system that automatically researches companies/stocks, conducts
 
 ### 1. Prerequisites
 - Python 3.10 or higher.
+- Node.js 18 or higher (and npm).
 - A Google Gemini API key (Free at [Google AI Studio](https://aistudio.google.com/)).
 - A NewsAPI developer key (Free at [newsapi.org](https://newsapi.org/)).
 - A MongoDB cluster connection URI (Free sandbox cluster at [mongodb.com/atlas](https://mongodb.com/atlas)).
@@ -30,8 +31,14 @@ NEWS_API_KEY=your_news_api_key
 MONGODB_URI=your_mongodb_connection_string
 ```
 
+For the frontend, `frontend/.env.example` provides the backend base URL (defaults to `http://localhost:8000`):
+```env
+VITE_API_BASE_URL=http://localhost:8000
+```
+
 ### 3. Initialize Environment & Install Dependencies
-If you haven't created the virtual environment and installed dependencies, run:
+
+**Backend:**
 ```bash
 # Create virtual environment
 python -m venv .venv
@@ -46,21 +53,36 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-### 4. Run the Backend API
-The backend handles the LangGraph pipeline execution, serves REST endpoints, and manages database updates.
+**Frontend:**
 ```bash
-# With virtual environment active:
+cd frontend
+npm install
+cd ..
+```
+
+### 4. Run the Application
+
+#### Option A: Run Both Together (Recommended)
+From the project root:
+```bash
+npm run dev
+```
+*(Starts FastAPI backend on http://127.0.0.1:8000 and React frontend on http://localhost:5173 concurrently).*
+
+#### Option B: Run in Separate Terminals
+
+**Terminal 1 — Backend:**
+```bash
+.venv\Scripts\activate
 uvicorn backend.main:app --reload --host 127.0.0.1 --port 8000
 ```
-- Open [http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs) in your browser to inspect the interactive Swagger API documentation.
+- Open [http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs) in your browser for Swagger API docs.
 
-### 5. Run the Streamlit Frontend
-The frontend connects to the backend to trigger research streams, browse logs, and chart sentiment history.
+**Terminal 2 — Frontend:**
 ```bash
-# In a new terminal tab (with virtual environment active):
-streamlit run frontend/app.py
+npm run dev:frontend
 ```
-- A browser window should automatically open pointing to the frontend dashboard. If not, open [http://localhost:8501](http://localhost:8501).
+- Open [http://localhost:5173](http://localhost:5173) to view the React dashboard.
 
 ---
 
@@ -79,11 +101,30 @@ ai-investment-agent/
 │   ├── database.py         # MongoDB PyMongo connection and queries
 │   └── models.py           # Pydantic typing schemas
 ├── frontend/
-│   └── app.py              # Streamlit dashboard pages
+│   ├── index.html          # Vite HTML entrypoint
+│   ├── vite.config.js      # Vite configuration
+│   ├── package.json        # Frontend package manifest
+│   ├── .env.example        # Frontend environment template
+│   └── src/
+│       ├── main.jsx        # React DOM client entrypoint
+│       ├── App.jsx         # App router and session cache
+│       ├── index.css       # GitHub dark theme design system
+│       ├── services/
+│       │   └── api.js      # Streaming fetch client and REST endpoints
+│       ├── utils/
+│       │   └── formatters.js # Financial number and market cap helpers
+│       └── components/
+│           ├── Navbar.jsx          # Sidebar navigation tabs
+│           ├── ResearchTerminal.jsx # Streaming progress & research hub
+│           ├── MarketOverview.jsx   # Metrics grid & 52-week visualizer
+│           ├── MarkdownReport.jsx   # Markdown thesis renderer
+│           ├── HistoryDatabase.jsx  # Past reports index & reader
+│           └── SentimentTrends.jsx  # Interactive Recharts line graph
 ├── utils/
 │   ├── news_fetcher.py     # Custom HTTP client for NewsAPI queries
 │   └── stock_fetcher.py    # Custom wrapper for yfinance queries
-├── requirements.txt        # Package dependencies
+├── requirements.txt        # Python backend dependencies
+├── package.json            # Root workspace scripts
 └── README.md               # User guide
 ```
 

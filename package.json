@@ -4,7 +4,8 @@
   "description": "Multi-agent investment research system",
   "scripts": {
     "dev:backend": ".venv\\Scripts\\uvicorn backend.main:app --reload --host 127.0.0.1 --port 8000",
-    "dev:frontend": ".venv\\Scripts\\streamlit run frontend/app.py",
+    "dev:frontend": "npm run dev --prefix frontend",
+    "build:frontend": "npm run build --prefix frontend",
     "dev": "concurrently \"npm run dev:backend\" \"npm run dev:frontend\""
   },
   "devDependencies": {
